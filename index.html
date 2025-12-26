@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sync Status Screen</title>
+<!-- Fonts and Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#FFD60A",
+                        "background-light": "#f8f8f5", // Keeping config but overriding in body for specific request
+                        "background-dark": "#1C1C1E", // Overridden to match Apple Notes Dark Theme request
+                        "surface-dark": "#2C2C2E", // Added for card backgrounds
+                        "separator": "#38383A", // iOS separator color
+                        "secondary-text": "#8E8E93", // iOS secondary text
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<link rel="stylesheet" href="styles.css">
+  </head>
+<body class="bg-background-light dark:bg-[#1C1C1E] font-display text-[#F5F5F7] antialiased overflow-x-hidden min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-[#1C1C1E]/90 backdrop-blur-md border-b border-[#38383A]/0">
+<div class="flex items-center justify-between px-4 h-[52px]">
+<button class="flex items-center justify-center size-10 text-primary active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h1 class="text-[17px] font-semibold tracking-[-0.015em] text-white">Sync Status</h1>
+<button class="flex items-center justify-center size-10 text-primary opacity-0 pointer-events-none">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center w-full max-w-md mx-auto pt-4 pb-12 px-4 space-y-8">
+<!-- Status Hero Section -->
+<section class="flex flex-col items-center justify-center w-full py-6 animate-fade-in">
+<div class="relative group cursor-pointer">
+<!-- Outer glow effect -->
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-xl transform scale-75 group-hover:scale-100 transition-transform duration-500"></div>
+<!-- Icon Circle -->
+<div class="relative flex items-center justify-center size-28 rounded-full bg-[#2C2C2E] shadow-2xl border border-white/5 mb-6">
+<span class="material-symbols-outlined text-[48px] text-primary">cloud_done</span>
+<!-- Small status badge indicator -->
+<div class="absolute bottom-2 right-2 size-6 bg-[#1C1C1E] rounded-full flex items-center justify-center">
+<div class="size-4 bg-green-500 rounded-full border-2 border-[#1C1C1E]"></div>
+</div>
+</div>
+</div>
+<div class="text-center space-y-1">
+<h2 class="text-[22px] font-bold tracking-tight text-white">All Notes Up to Date</h2>
+<p class="text-[#8E8E93] text-[15px]">Last synced: Just now</p>
+</div>
+</section>
+<!-- Stats List Group (iOS Inset Grouped Style) -->
+<section class="w-full">
+<div class="bg-[#2C2C2E] rounded-[10px] overflow-hidden">
+<!-- Item 1 -->
+<div class="flex items-center justify-between px-4 py-3.5 border-b border-[#38383A] active:bg-white/5 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="size-7 rounded bg-blue-500/20 flex items-center justify-center text-blue-400">
+<span class="material-symbols-outlined text-[18px]">folder_shared</span>
+</div>
+<span class="text-[17px] font-normal text-white">Synced Notes</span>
+</div>
+<span class="text-[17px] text-[#8E8E93]">1,240</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between px-4 py-3.5 border-b border-[#38383A] active:bg-white/5 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="size-7 rounded bg-orange-500/20 flex items-center justify-center text-orange-400">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+</div>
+<span class="text-[17px] font-normal text-white">Pending Uploads</span>
+</div>
+<span class="text-[17px] text-[#8E8E93]">0</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between px-4 py-3.5 active:bg-white/5 transition-colors cursor-default">
+<div class="flex items-center gap-3">
+<div class="size-7 rounded bg-gray-500/20 flex items-center justify-center text-gray-400">
+<span class="material-symbols-outlined text-[18px]">cloud_off</span>
+</div>
+<span class="text-[17px] font-normal text-white">Offline-only Notes</span>
+</div>
+<span class="text-[17px] text-[#8E8E93]">5</span>
+</div>
+</div>
+<p class="px-4 pt-2 text-[13px] text-[#8E8E93] leading-tight">
+                Offline notes are stored locally and will not be available on other devices.
+            </p>
+</section>
+<!-- Actions Group -->
+<section class="w-full">
+<div class="bg-[#2C2C2E] rounded-[10px] overflow-hidden">
+<!-- Go Offline Toggle -->
+<div class="flex items-center justify-between px-4 py-3.5 border-b border-[#38383A]">
+<span class="text-[17px] font-normal text-white">Work Offline</span>
+<!-- Toggle Switch -->
+<button aria-pressed="false" class="relative w-[51px] h-[31px] rounded-full bg-[#39393D] transition-colors duration-200 focus:outline-none cursor-pointer toggle-button">
+<span class="sr-only">Toggle offline mode</span>
+<span class="absolute left-[2px] top-[2px] bg-white w-[27px] h-[27px] rounded-full shadow-sm transform transition-transform duration-200 translate-x-0"></span>
+</button>
+</div>
+<!-- Manual Sync Button -->
+<button class="w-full flex items-center justify-center px-4 py-3.5 active:bg-white/5 transition-colors text-left group">
+<span class="text-[17px] font-normal text-primary group-active:opacity-70">Sync Now</span>
+</button>
+</div>
+</section>
+<!-- Storage Info -->
+<section class="w-full px-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[13px] font-medium text-[#8E8E93] uppercase tracking-wide">Cloud Storage</span>
+<span class="text-[13px] text-white/60">150MB of 2GB Used</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-[#2C2C2E] rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[7.5%] rounded-full"></div>
+</div>
+</section>
+</main>
+<script src="script.js"></script>
+</body></html>
